@@ -244,6 +244,134 @@ collections:
                   - { name: image, label: Photo, widget: image }
                   - { name: alt, label: "Description (read out by screen readers)", widget: string, required: false }
 
+  - name: services
+    label: Service pages
+    label_singular: Service page
+    icon: graphic_eq
+    description: "One page per service. Published ones appear in the footer and on every area page by themselves."
+    folder: src/content/services
+    create: true
+    format: json
+    extension: json
+    identifier_field: name
+    sortable_fields: [order, name]
+    summary: "{{name}}{{draft | ternary(' (draft)', '')}}"
+    slug:
+      template: "{{slug}}"
+      editable: true
+      hint: "The page's web address after ravensound.co.uk/services/ (lower case, words joined by hyphens, e.g. live-sound-engineer). Once a page is live, changing this breaks links to the old address."
+    fields:
+      - { name: name, label: "Service name", widget: string, hint: "Short, for menus and lists, e.g. Live sound engineer." }
+      - { name: title, label: "Page heading", widget: string, hint: "The big heading at the top, including the main search phrase, e.g. Live sound engineer for bands and events." }
+      - { name: draft, label: "Draft (hidden from the website)", widget: boolean, default: true, hint: "Untick when the page is ready to go live." }
+      - { name: order, label: "Position in lists", widget: number, value_type: int, default: 10, hint: "Lower numbers come first in the footer and on area pages." }
+      - name: seo
+        label: "Search and sharing"
+        widget: object
+        collapsed: true
+        summary: "{{title}}"
+        fields:
+          - { name: title, label: "Page title", widget: string, required: false, hint: "Shown in the browser tab and as the blue link in Google. Under 60 characters, with the main search phrase near the start. Leave empty for: page heading | Raven Sound." }
+          - { name: description, label: "Description", widget: text, required: false, hint: "Shown under the title in Google. One or two sentences, under 160 characters. Leave empty to use the banner summary." }
+          - { name: image, label: "Share image", widget: image, required: false, hint: "Shown when the link is posted on Facebook, WhatsApp and so on. 1200 x 630 pixels works best. Leave empty to use the logo." }
+      - { name: heroImage, label: "Banner photo", widget: image, required: false, hint: "Shown in black and white behind the heading." }
+      - { name: summary, label: "Banner summary", widget: text, hint: "One or two sentences under the heading. Also used on this service's card on area pages." }
+      - { name: intro, label: "Intro text", widget: markdown, modes: [rich_text], buttons: [bold, italic, link, heading-three, bulleted-list], editor_components: [], hint: "What the service is and who it's for, in Jamie's own words. Mention real examples." }
+      - { name: includedHeading, label: "List beside the intro: heading", widget: string, default: "What's included" }
+      - name: included
+        label: "List beside the intro"
+        label_singular: item
+        widget: list
+        required: false
+        field: { name: item, label: Item, widget: string }
+      - { name: detailHeading, label: "More detail: heading", widget: string, required: false }
+      - { name: detail, label: "More detail: text", widget: markdown, modes: [rich_text], buttons: [bold, italic, link, heading-three, bulleted-list], editor_components: [], required: false }
+      - { name: detailImage, label: "More detail: photo", widget: image, required: false, hint: "Shown beside the text. Without a photo the text runs full width." }
+      - { name: detailImageAlt, label: "More detail: photo description (read out by screen readers)", widget: string, required: false }
+      - { name: testimonials, label: "Testimonials", widget: relation, collection: pages, file: home, value_field: "testimonials.*.name", display_fields: ["testimonials.*.name"], search_fields: ["testimonials.*.name"], multiple: true, required: false, hint: "Pick from the homepage testimonials. Ones from bands in this area, or about this service, work best." }
+      - name: faq
+        label: "Questions and answers"
+        label_singular: question
+        widget: list
+        required: false
+        summary: "{{question}}"
+        hint: "Real questions customers ask. Good for search: people often type questions into Google."
+        fields:
+          - { name: question, label: Question, widget: string }
+          - { name: answer, label: Answer, widget: markdown, modes: [rich_text], buttons: [bold, italic, link, heading-three, bulleted-list], editor_components: [] }
+      - { name: ctaHeading, label: "Closing band: heading", widget: string, default: "Get a quote" }
+      - { name: ctaText, label: "Closing band: text", widget: text, required: false, hint: "One or two sentences above the Send an enquiry button, which goes to the contact form." }
+
+  - name: areas
+    label: Area pages
+    label_singular: Area page
+    icon: location_on
+    description: "One page per county or town. Published ones appear in the footer and on every service page by themselves. Only make a town page when there's real local detail to write about."
+    folder: src/content/areas
+    create: true
+    format: json
+    extension: json
+    identifier_field: name
+    sortable_fields: [order, name]
+    summary: "{{name}}{{draft | ternary(' (draft)', '')}}"
+    slug:
+      template: "{{slug}}"
+      editable: true
+      hint: "The page's web address after ravensound.co.uk/areas/ (lower case, words joined by hyphens, e.g. high-wycombe). Once a page is live, changing this breaks links to the old address."
+    fields:
+      - { name: name, label: "Place name", widget: string, hint: "The county or town, e.g. Buckinghamshire." }
+      - { name: title, label: "Page heading", widget: string, hint: "The big heading, with the search phrase and place, e.g. Live sound engineer in Buckinghamshire." }
+      - { name: draft, label: "Draft (hidden from the website)", widget: boolean, default: true, hint: "Untick when the page is ready to go live." }
+      - { name: order, label: "Position in lists", widget: number, value_type: int, default: 10, hint: "Lower numbers come first in the footer and on service pages." }
+      - name: seo
+        label: "Search and sharing"
+        widget: object
+        collapsed: true
+        summary: "{{title}}"
+        fields:
+          - { name: title, label: "Page title", widget: string, required: false, hint: "Shown in the browser tab and as the blue link in Google. Under 60 characters, with the main search phrase near the start. Leave empty for: page heading | Raven Sound." }
+          - { name: description, label: "Description", widget: text, required: false, hint: "Shown under the title in Google. One or two sentences, under 160 characters. Leave empty to use the banner summary." }
+          - { name: image, label: "Share image", widget: image, required: false, hint: "Shown when the link is posted on Facebook, WhatsApp and so on. 1200 x 630 pixels works best. Leave empty to use the logo." }
+      - { name: heroImage, label: "Banner photo", widget: image, required: false, hint: "Shown in black and white behind the heading. A photo from a gig in this area is ideal." }
+      - { name: summary, label: "Banner summary", widget: text, hint: "One or two sentences under the heading." }
+      - { name: intro, label: "Intro text", widget: markdown, modes: [rich_text], buttons: [bold, italic, link, heading-three, bulleted-list], editor_components: [], hint: "Working in this area: how far, how often, what kinds of events. Make it specific to this place, not a copy of another area page." }
+      - { name: townsHeading, label: "Towns list: heading", widget: string, default: "Towns covered" }
+      - name: towns
+        label: "Towns covered"
+        label_singular: town
+        widget: list
+        required: false
+        field: { name: town, label: Town, widget: string }
+      - { name: venuesHeading, label: "Venues: heading", widget: string, default: "Where you might have heard us" }
+      - name: venues
+        label: "Venues and events"
+        label_singular: venue
+        widget: list
+        required: false
+        summary: "{{name}}"
+        hint: "Real pubs, venues, festivals and events Jamie has worked in this area. This is what makes the page worth ranking."
+        fields:
+          - { name: name, label: "Venue or event", widget: string }
+          - { name: place, label: "Town", widget: string, required: false }
+          - { name: note, label: "Note", widget: string, required: false, hint: "e.g. In-house engineer since 2022" }
+      - { name: detailHeading, label: "More detail: heading", widget: string, required: false }
+      - { name: detail, label: "More detail: text", widget: markdown, modes: [rich_text], buttons: [bold, italic, link, heading-three, bulleted-list], editor_components: [], required: false }
+      - { name: detailImage, label: "More detail: photo", widget: image, required: false, hint: "Shown beside the text. Without a photo the text runs full width." }
+      - { name: detailImageAlt, label: "More detail: photo description (read out by screen readers)", widget: string, required: false }
+      - { name: testimonials, label: "Testimonials", widget: relation, collection: pages, file: home, value_field: "testimonials.*.name", display_fields: ["testimonials.*.name"], search_fields: ["testimonials.*.name"], multiple: true, required: false, hint: "Pick from the homepage testimonials. Ones from bands in this area, or about this service, work best." }
+      - name: faq
+        label: "Questions and answers"
+        label_singular: question
+        widget: list
+        required: false
+        summary: "{{question}}"
+        hint: "Real questions customers ask. Good for search: people often type questions into Google."
+        fields:
+          - { name: question, label: Question, widget: string }
+          - { name: answer, label: Answer, widget: markdown, modes: [rich_text], buttons: [bold, italic, link, heading-three, bulleted-list], editor_components: [] }
+      - { name: ctaHeading, label: "Closing band: heading", widget: string, default: "Get a quote" }
+      - { name: ctaText, label: "Closing band: text", widget: text, required: false, hint: "One or two sentences above the Send an enquiry button, which goes to the contact form." }
+
   - name: legal
     label: Legal
     icon: gavel

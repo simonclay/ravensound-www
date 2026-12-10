@@ -179,3 +179,175 @@
   z-index: 60;
   margin: 6rem var(--section-padding-x) 0;
 }
+
+/* ---------- Service and area pages (views/LandingView.astro) ---------- */
+
+/* Intro text with a list beside it: what's included, or towns covered. */
+.rs-landing-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-16);
+  align-items: start;
+}
+
+.rs-landing-intro > .rs-prose {
+  max-width: 44rem;
+}
+
+.rs-landing-list {
+  padding: var(--space-8);
+  background: var(--bg-card-tint);
+  border: 1px solid var(--border-card);
+  border-top: 3px solid var(--color-pink);
+  border-radius: var(--radius-sm);
+}
+
+.rs-landing-list__heading {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-xl-alt);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-on-dark);
+}
+
+.rs-landing-list__items li {
+  position: relative;
+  padding: var(--space-1) 0 var(--space-1) var(--space-7);
+  color: var(--color-body-on-dark);
+}
+
+.rs-landing-list__items li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.8em;
+  height: 0.9em;
+  background: var(--color-pink);
+  mask: url('/assets/icons/levels.svg') center / contain no-repeat;
+}
+
+.rs-landing-list__items--columns {
+  columns: 2 7rem;
+  column-gap: var(--space-6);
+}
+
+.rs-landing-list__items--columns li {
+  break-inside: avoid;
+}
+
+@media (max-width: 900px) {
+  .rs-landing-intro {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+}
+
+/* Venues and events worked in an area */
+.rs-venues {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+.rs-venue {
+  padding: var(--space-6);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card-tint);
+}
+
+.rs-venue__name {
+  font-weight: 700;
+  color: var(--color-ink-on-dark);
+}
+
+.rs-venue__place {
+  font-size: var(--text-md);
+  color: var(--color-eyebrow);
+}
+
+.rs-venue__note {
+  margin-top: var(--space-2);
+  color: var(--color-body-on-dark);
+}
+
+/* Service cards on area pages */
+.rs-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+.rs-card a {
+  display: grid;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-6);
+  border: 1px solid var(--border-card);
+  border-top: 3px solid var(--color-pink);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card-tint);
+  color: var(--color-body-on-dark);
+  transition: border-color var(--transition-fast);
+}
+
+.rs-card a:hover {
+  border-color: var(--color-pink);
+  color: var(--color-body-on-dark);
+}
+
+.rs-card__name {
+  font-family: var(--font-display);
+  font-size: var(--text-h2-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-ink-on-dark);
+}
+
+.rs-card__more {
+  align-self: end;
+  font-size: var(--text-md);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-eyebrow);
+}
+
+/* Area links on service pages */
+.rs-area-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.rs-area-links a {
+  display: inline-block;
+  padding: var(--space-2) var(--space-5);
+  border: 1px solid var(--border-pill);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink-on-dark);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.rs-area-links a:hover {
+  border-color: var(--color-pink);
+  color: var(--color-white);
+}
+
+/* "Get a quote" band at the end of the page */
+.rs-cta {
+  background: linear-gradient(to bottom, var(--bg-white), var(--bg-contact-1));
+  text-align: center;
+}
+
+.rs-cta__inner {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+}
+
+.rs-cta__text {
+  max-width: 40rem;
+  color: var(--color-body-on-dark);
+}
