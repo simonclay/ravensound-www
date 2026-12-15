@@ -412,6 +412,7 @@ collections:
               - { name: page, label: "Extra page", widget: relation, collection: extra, value_field: "{{slug}}", display_fields: [title], search_fields: [title], required: false }
               - { name: link, label: "Or another address", widget: string, required: false, hint: "Only if no page is picked above, e.g. /#contact or https://..." }
               - { name: label, label: "Link text", widget: string, required: false, hint: "Leave empty to use the page heading." }
+          - { name: facebookUrl, label: "Facebook page", widget: string, required: false, hint: "The full address of the Facebook page, starting https://. Shows a Facebook link in the footer. Leave empty to hide it." }
           - { name: headingFont, label: "Heading font", widget: string, default: "Metal Mania", hint: "Any font from fonts.google.com. Type its name exactly as shown there, e.g. Oswald. The original is Metal Mania. Changes show on the website about two minutes after saving." }
           - { name: bodyFont, label: "Body font", widget: string, default: "Barlow Condensed", hint: "Any font from fonts.google.com, typed exactly as shown there, e.g. Roboto Condensed. Narrow (condensed) fonts suit this design best. The original is Barlow Condensed." }
           - name: footerScripts
