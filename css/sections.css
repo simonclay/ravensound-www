@@ -82,6 +82,17 @@ body {
   mask: url('/assets/icons/levels.svg') center / contain no-repeat;
 }
 
+/* Links typed into the text in the CMS: underlined, so they don't rely on
+   colour alone. */
+:is(.rs-prose, .rs-about__body, .rs-services__closing, .rs-contact__intro, .rs-cta__text, .rs-page-hero__intro) a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+:is(.rs-services__closing, .rs-contact__intro, .rs-cta__text, .rs-page-hero__intro) p + p {
+  margin-top: var(--space-4);
+}
+
 /* ---------- Hero: the logo over slowly fading black and white photos ---------- */
 
 .rs-hero {

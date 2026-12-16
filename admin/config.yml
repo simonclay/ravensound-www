@@ -53,7 +53,7 @@ collections:
 
           - { name: aboutEyebrow, label: "About: small label", widget: string, required: false }
           - { name: aboutTitle, label: "About: heading", widget: string }
-          - { name: aboutBody, label: "About: text (leave a blank line between paragraphs)", widget: text }
+          - { name: aboutBody, label: "About: text", widget: markdown, modes: [rich_text], buttons: [bold, italic, link], editor_components: [] }
           - name: aboutPhotos
             label: "About: photos"
             label_singular: photo
@@ -75,7 +75,7 @@ collections:
             fields:
               - { name: title, label: Title, widget: string }
               - { name: body, label: Text, widget: markdown, modes: [rich_text], buttons: [bold, italic, link, bulleted-list], editor_components: [] }
-          - { name: servicesClosing, label: "Services: closing line", widget: text, required: false }
+          - { name: servicesClosing, label: "Services: closing line", widget: markdown, modes: [rich_text], buttons: [bold, italic, link], editor_components: [], required: false }
 
           - { name: showTestimonials, label: "Testimonials: show this section", widget: boolean, default: true }
           - { name: testimonialsEyebrow, label: "Testimonials: small label", widget: string, required: false }
@@ -128,7 +128,7 @@ collections:
           - { name: contactTitle, label: "Contact: heading", widget: string }
           - { name: contactImage, label: "Contact: photo", widget: image, required: false }
           - { name: contactImageAlt, label: "Contact: photo description (read out by screen readers)", widget: string, required: false }
-          - { name: contactIntro, label: "Contact: intro", widget: text }
+          - { name: contactIntro, label: "Contact: intro", widget: markdown, modes: [rich_text], buttons: [bold, italic, link], editor_components: [] }
           - { name: contactEmail, label: "Contact: email address shown on the page", widget: string, required: false }
           - { name: contactFormTitle, label: "Contact form: heading", widget: string }
           - { name: contactFormKey, label: "Contact form: Web3Forms access key", widget: string, required: false, hint: "From web3forms.com. Enquiries are emailed to the address the key was created for; to change where they go, create a new key for the new address and paste it here. Leave empty and the form shows greyed out, asking people to email instead." }
@@ -169,7 +169,7 @@ collections:
           - { name: description, label: "Description", widget: text, required: false, hint: "Shown under the title in Google. One or two sentences, under 160 characters." }
           - { name: image, label: "Share image", widget: image, required: false, hint: "Shown when the link is posted on Facebook, WhatsApp and so on. 1200 x 630 pixels works best. Leave empty to use the logo." }
       - { name: heroImage, label: "Banner photo", widget: image, required: false, hint: "Shown in black and white behind the page heading." }
-      - { name: intro, label: "Intro line under the heading", widget: text, required: false }
+      - { name: intro, label: "Intro line under the heading", widget: markdown, modes: [rich_text], buttons: [bold, italic, link], editor_components: [], required: false }
       - name: sections
         label: Sections
         label_singular: section
@@ -300,7 +300,7 @@ collections:
           - { name: question, label: Question, widget: string }
           - { name: answer, label: Answer, widget: markdown, modes: [rich_text], buttons: [bold, italic, link, heading-three, bulleted-list], editor_components: [] }
       - { name: ctaHeading, label: "Closing band: heading", widget: string, default: "Get a quote" }
-      - { name: ctaText, label: "Closing band: text", widget: text, required: false, hint: "One or two sentences above the Send an enquiry button, which goes to the contact form." }
+      - { name: ctaText, label: "Closing band: text", widget: markdown, modes: [rich_text], buttons: [bold, italic, link], editor_components: [], required: false, hint: "One or two sentences above the Send an enquiry button, which goes to the contact form." }
 
   - name: areas
     label: Area pages
@@ -370,7 +370,7 @@ collections:
           - { name: question, label: Question, widget: string }
           - { name: answer, label: Answer, widget: markdown, modes: [rich_text], buttons: [bold, italic, link, heading-three, bulleted-list], editor_components: [] }
       - { name: ctaHeading, label: "Closing band: heading", widget: string, default: "Get a quote" }
-      - { name: ctaText, label: "Closing band: text", widget: text, required: false, hint: "One or two sentences above the Send an enquiry button, which goes to the contact form." }
+      - { name: ctaText, label: "Closing band: text", widget: markdown, modes: [rich_text], buttons: [bold, italic, link], editor_components: [], required: false, hint: "One or two sentences above the Send an enquiry button, which goes to the contact form." }
 
   - name: legal
     label: Legal
