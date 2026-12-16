@@ -257,6 +257,19 @@ body {
   color: var(--color-ink-on-dark);
 }
 
+/* Titles linked to their service page: a red underline, and red on hover. */
+.rs-service__title a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-link);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.rs-service__title a:hover {
+  color: var(--color-link);
+}
+
 .rs-services__closing {
   max-width: 52rem;
   margin: var(--space-16) auto 0;

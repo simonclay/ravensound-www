@@ -73,7 +73,7 @@ collections:
             widget: list
             summary: "{{title}}"
             fields:
-              - { name: title, label: Title, widget: string }
+              - { name: title, label: Title, widget: markdown, modes: [rich_text], buttons: [link], editor_components: [], hint: "Keep to one line. To link a title to its page, select the words and click the link button." }
               - { name: body, label: Text, widget: markdown, modes: [rich_text], buttons: [bold, italic, link, bulleted-list], editor_components: [] }
           - { name: servicesClosing, label: "Services: closing line", widget: markdown, modes: [rich_text], buttons: [bold, italic, link], editor_components: [], required: false }
 
